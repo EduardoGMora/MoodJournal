@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { supabase } from "../lib/supabase";
 import { cx, tw } from "../lib/tw";
+import { GlassButton } from "./GlassButton";
 
 function getErrorMessage(error: unknown): string {
   return error instanceof Error
@@ -118,9 +119,14 @@ export function AuthScreen({
               {notice}
             </p>
           )}
-          <button className={cx(tw.shared.primaryButton, tw.auth.submit)} type="submit" disabled={loading}>
+          <GlassButton
+            glassClassName={cx(tw.shared.primaryButtonGlass, tw.auth.submit)}
+            className={tw.shared.primaryButton}
+            type="submit"
+            disabled={loading}
+          >
             {loading ? "One moment…" : isSignUp ? "Create my journal" : "Sign in"}
-          </button>
+          </GlassButton>
         </form>
         <button
           className={cx(tw.shared.textButton, tw.auth.toggle)}

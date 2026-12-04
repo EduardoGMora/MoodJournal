@@ -8,6 +8,7 @@ import {
 } from "../lib/dates";
 import { cx, tw } from "../lib/tw";
 import type { JournalEntry, UserEmotion } from "../types";
+import { GlassButton } from "./GlassButton";
 
 type CalendarTabProps = {
   year: number;
@@ -60,24 +61,24 @@ export function CalendarTab({
           <p className={tw.shared.headingCopy}>Look back gently. Every color belongs to a feeling.</p>
         </div>
         <div className={tw.calendar.yearControls}>
-          <button
+          <GlassButton
+            glassClassName={tw.calendar.roundControlGlass}
             className={tw.calendar.roundControl}
-            type="button"
             aria-label="Previous year"
             onClick={() => onYearChange(year - 1)}
           >
             ‹
-          </button>
+          </GlassButton>
           <span>{year}</span>
-          <button
+          <GlassButton
+            glassClassName={tw.calendar.roundControlGlass}
             className={tw.calendar.roundControl}
-            type="button"
             aria-label="Next year"
             disabled={year >= currentYear}
             onClick={() => onYearChange(year + 1)}
           >
             ›
-          </button>
+          </GlassButton>
         </div>
       </div>
 

@@ -3,6 +3,7 @@ import type { Session } from "@supabase/supabase-js";
 import { AuthScreen, SetupScreen } from "./components/AuthScreens";
 import { CalendarTab } from "./components/CalendarTab";
 import { EmotionsTab } from "./components/EmotionsTab";
+import { GlassButton } from "./components/GlassButton";
 import {
   FloatingTabs,
   tabs,
@@ -124,9 +125,9 @@ function JournalScreen({ session }: { session: Session }) {
         </a>
         <FloatingTabs activeTab={tab} onSelect={setTab} />
         <div className={tw.app.accountArea}>
-          <button
+          <GlassButton
+            glassClassName={tw.app.accountProfileButtonGlass}
             className={tw.app.accountProfileButton}
-            type="button"
             aria-label="Open your profile"
             onClick={() => setTab("profile")}
           >
@@ -137,7 +138,7 @@ function JournalScreen({ session }: { session: Session }) {
                 {avatarInitial}
               </span>
             )}
-          </button>
+          </GlassButton>
           <button className={tw.app.signOutButton} type="button" onClick={signOut}>
             Sign out
           </button>

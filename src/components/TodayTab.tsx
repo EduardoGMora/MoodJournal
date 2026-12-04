@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent, type CSSProperties } from "react";
 import { dateFromKey, formatFullDate } from "../lib/dates";
 import { cx, tw } from "../lib/tw";
 import type { JournalEntry, UserEmotion } from "../types";
+import { GlassButton } from "./GlassButton";
 
 type TodayTabProps = {
   today: string;
@@ -81,9 +82,13 @@ export function TodayTab({
             <h2 className={tw.today.sectionTitle}>Choose what feels true</h2>
             <p className={tw.today.sectionCopy}>Select one or more. Each feeling keeps its own color.</p>
           </div>
-          <button className={tw.shared.subtleButton} type="button" onClick={onManageEmotions}>
+          <GlassButton
+            glassClassName={tw.shared.subtleButtonGlass}
+            className={tw.shared.subtleButton}
+            onClick={onManageEmotions}
+          >
             Edit feelings
-          </button>
+          </GlassButton>
         </div>
 
         {activeEmotions.length ? (
@@ -91,10 +96,10 @@ export function TodayTab({
             {activeEmotions.map((emotion) => {
               const isSelected = selectedIds.includes(emotion.id);
               return (
-                <button
-                  className={cx(tw.today.emotion, isSelected && tw.today.emotionSelected)}
+                <GlassButton
                   key={emotion.id}
-                  type="button"
+                  glassClassName={cx(tw.today.emotionGlass, isSelected && tw.today.emotionSelectedGlass)}
+                  className={cx(tw.today.emotion, isSelected && tw.today.emotionSelected)}
                   aria-pressed={isSelected}
                   onClick={() => toggleEmotion(emotion.id)}
                   style={{ "--emotion-color": emotion.color } as CSSProperties}
@@ -102,16 +107,20 @@ export function TodayTab({
                   <span className={tw.today.emotionDot} />
                   <span>{emotion.name}</span>
                   {isSelected && <span className={tw.today.selectedCheck} aria-hidden="true">✓</span>}
-                </button>
+                </GlassButton>
               );
             })}
           </div>
         ) : (
           <div className={tw.today.emptyEmotions}>
             <p className={tw.today.emptyEmotionsCopy}>There aren’t any active feelings yet.</p>
-            <button className={tw.shared.subtleButton} type="button" onClick={onManageEmotions}>
+            <GlassButton
+              glassClassName={tw.shared.subtleButtonGlass}
+              className={tw.shared.subtleButton}
+              onClick={onManageEmotions}
+            >
               Add a feeling
-            </button>
+            </GlassButton>
           </div>
         )}
 
@@ -158,13 +167,14 @@ export function TodayTab({
             </svg>
             Private to you — never shared.
           </p>
-          <button
-            className={cx(tw.shared.primaryButton, tw.today.saveButton)}
+          <GlassButton
+            glassClassName={cx(tw.shared.primaryButtonGlass, tw.today.saveButton)}
+            className={tw.shared.primaryButton}
             type="submit"
             disabled={saving || !isDirty || selectedIds.length === 0}
           >
             {saving ? "Saving…" : entry ? "Update today’s mood" : "Save today’s mood"}
-          </button>
+          </GlassButton>
         </div>
         {selectedIds.length === 0 && (
           <p className={tw.today.selectionHint}>Choose at least one feeling to save today.</p>

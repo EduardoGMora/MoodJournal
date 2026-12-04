@@ -1,6 +1,7 @@
 import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 import { cx, tw } from "../lib/tw";
 import type { UserEmotion } from "../types";
+import { GlassButton } from "./GlassButton";
 
 type EmotionChanges = Pick<UserEmotion, "name" | "color">;
 
@@ -126,16 +127,16 @@ export function EmotionsTab({
               </div>
             </div>
             <div className={tw.emotions.settingActions}>
-              <button
+              <GlassButton
+                glassClassName={tw.emotions.iconTextButtonGlass}
                 className={tw.emotions.iconTextButton}
-                type="button"
                 onClick={() => startEditing(emotion)}
               >
                 Edit
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
+                glassClassName={tw.emotions.iconTextButtonGlass}
                 className={tw.emotions.iconTextButton}
-                type="button"
                 disabled={busyEmotionId === emotion.id}
                 onClick={() => void toggleActive(emotion)}
               >
@@ -144,7 +145,7 @@ export function EmotionsTab({
                   : archived
                     ? "Restore"
                     : "Archive"}
-              </button>
+              </GlassButton>
             </div>
           </>
         )}
@@ -163,9 +164,13 @@ export function EmotionsTab({
           </p>
         </div>
         {!isAdding && (
-          <button className={cx(tw.shared.primaryButton, tw.shared.compactButton, tw.emotions.addButton)} type="button" onClick={startAdding}>
+          <GlassButton
+            glassClassName={cx(tw.shared.primaryButtonGlass, tw.emotions.addButton)}
+            className={cx(tw.shared.primaryButton, tw.shared.compactButton)}
+            onClick={startAdding}
+          >
             <span className={tw.emotions.addIcon} aria-hidden="true">+</span> Add a feeling
-          </button>
+          </GlassButton>
         )}
       </div>
 
@@ -262,9 +267,14 @@ function EmotionForm({
         />
       </label>
       <div className={tw.emotions.editActions}>
-        <button className={cx(tw.shared.primaryButton, tw.shared.compactButton)} type="submit" disabled={saving || !name.trim()}>
+        <GlassButton
+          glassClassName={tw.shared.primaryButtonGlass}
+          className={cx(tw.shared.primaryButton, tw.shared.compactButton)}
+          type="submit"
+          disabled={saving || !name.trim()}
+        >
           {saving ? "Saving…" : "Save feeling"}
-        </button>
+        </GlassButton>
         <button className={tw.shared.textButton} type="button" onClick={onCancel}>
           Cancel
         </button>

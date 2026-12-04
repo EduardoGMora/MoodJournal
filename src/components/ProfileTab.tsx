@@ -1,6 +1,7 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { cx, tw } from "../lib/tw";
 import type { Profile, ProfileChanges } from "../types";
+import { GlassButton } from "./GlassButton";
 
 type ProfileTabProps = {
   profile: Profile;
@@ -145,9 +146,14 @@ export function ProfileTab({
             />
             <small className={tw.profile.characterCount}>{bio.length}/240</small>
           </label>
-          <button className={cx(tw.shared.primaryButton, tw.profile.saveButton)} type="submit" disabled={saving}>
+          <GlassButton
+            glassClassName={cx(tw.shared.primaryButtonGlass, tw.profile.saveButton)}
+            className={tw.shared.primaryButton}
+            type="submit"
+            disabled={saving}
+          >
             {saving ? "Saving…" : "Save profile"}
-          </button>
+          </GlassButton>
         </form>
       </div>
 

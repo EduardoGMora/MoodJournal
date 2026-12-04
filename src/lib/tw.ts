@@ -18,12 +18,16 @@ export const tw = {
     error: "text-[#a13d39]",
     success: "text-[#4b7656]",
     message: "mt-[11px] text-[12px] leading-[1.45]",
+    primaryButtonGlass:
+      "rounded-full border border-[#163323]/25 bg-[rgba(22,51,35,0.88)] shadow-[0_6px_18px_rgba(22,51,35,0.2)] has-[:enabled:hover]:bg-[rgba(48,77,59,0.92)] has-[:enabled:hover]:shadow-[0_9px_22px_rgba(22,51,35,0.26)]",
     primaryButton:
-      "inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-full border border-[#163323] bg-[#163323] px-[19px] text-[13px] font-semibold text-white shadow-[0_4px_12px_rgba(22,51,35,0.12)] transition-[background,transform,box-shadow] duration-[140ms] enabled:hover:-translate-y-px enabled:hover:bg-[#304d3b] enabled:hover:shadow-[0_7px_16px_rgba(22,51,35,0.18)] disabled:cursor-not-allowed disabled:opacity-[0.58]",
+      "min-h-[46px] px-[19px] text-[13px] font-semibold text-white",
     compactButton:
-      "inline-flex min-h-[39px] items-center justify-center gap-[7px] whitespace-nowrap rounded-lg px-[14px]",
+      "min-h-[39px] gap-[7px] whitespace-nowrap px-[14px]",
+    subtleButtonGlass:
+      "rounded-full border border-[#c2c8c1]/65 bg-[rgba(255,255,255,0.55)] shadow-[0_4px_12px_rgba(27,28,25,0.06)] has-[:enabled:hover]:border-[#727973]/70 has-[:enabled:hover]:bg-[rgba(245,243,238,0.78)]",
     subtleButton:
-      "cursor-pointer whitespace-nowrap rounded-full border border-[#c2c8c1] bg-white px-[13px] py-[8px] text-[11px] text-green-dark transition-[background,border-color] duration-[140ms] hover:border-[#727973] hover:bg-[#f5f3ee] max-[520px]:p-[7px] max-[520px]:text-[10px]",
+      "whitespace-nowrap px-[13px] py-[8px] text-[11px] font-medium text-green-dark max-[520px]:p-[7px] max-[520px]:text-[10px]",
     textButton:
       "cursor-pointer border-0 bg-transparent py-2 text-[12px] text-green-dark",
     field:
@@ -39,20 +43,22 @@ export const tw = {
       "inline-flex shrink-0 items-center font-serif text-[28px] tracking-[-0.045em] text-ink no-underline max-[520px]:text-[22px]",
     accountArea:
       "flex min-w-0 flex-[0_1_auto] items-center gap-[15px] max-[520px]:gap-[9px]",
+    accountProfileButtonGlass:
+      "size-[38px] shrink-0 overflow-hidden rounded-full border border-[#c2c8c1]/65 bg-[rgba(233,244,235,0.6)] shadow-[0_4px_12px_rgba(27,28,25,0.12)] has-[:enabled:hover]:shadow-[0_6px_15px_rgba(27,28,25,0.18)] max-[520px]:size-[34px]",
     accountProfileButton:
-      "grid size-[38px] shrink-0 cursor-pointer place-items-center overflow-hidden rounded-full border border-white/85 bg-[#e9f4eb] p-0 text-[14px] font-semibold text-green-dark shadow-[0_3px_10px_rgba(27,28,25,0.10)] transition-[transform,box-shadow] duration-[160ms] hover:-translate-y-px hover:shadow-[0_5px_13px_rgba(27,28,25,0.16)] max-[520px]:size-[34px]",
+      "grid place-items-center p-0 text-[14px] font-semibold text-green-dark",
     accountAvatar: "size-full rounded-full object-cover",
     accountAvatarInitial: "grid size-full place-items-center",
     signOutButton:
       "cursor-pointer border-0 bg-transparent p-0 text-[12px] text-green-dark max-[520px]:text-[11px]",
     floatingTabs:
-      "absolute left-1/2 top-1/2 z-20 flex h-[58px] w-[460px] -translate-x-1/2 -translate-y-1/2 items-stretch gap-0 rounded-full border border-white/75 bg-[rgba(226,235,227,0.96)] p-[5px] shadow-[0_14px_38px_rgba(27,28,25,0.16),inset_0_1px_0_rgba(255,255,255,0.98),inset_0_-1px_0_rgba(73,101,70,0.16)] supports-[backdrop-filter]:bg-[rgba(174,205,185,0.38)] supports-[backdrop-filter]:backdrop-blur-[38px] supports-[backdrop-filter]:backdrop-saturate-[200%] max-[1100px]:fixed max-[1100px]:top-auto max-[1100px]:bottom-[calc(12px_+_env(safe-area-inset-bottom))] max-[1100px]:left-[12px] max-[1100px]:right-[12px] max-[1100px]:h-[72px] max-[1100px]:w-auto max-[1100px]:translate-x-0 max-[1100px]:translate-y-0 max-[1100px]:bg-[rgba(226,235,227,0.96)] max-[1100px]:shadow-[0_16px_42px_rgba(27,28,25,0.20),inset_0_1px_0_rgba(255,255,255,0.98),inset_0_-1px_0_rgba(73,101,70,0.16)] max-[1100px]:supports-[backdrop-filter]:bg-[rgba(174,205,185,0.38)] max-[1100px]:supports-[backdrop-filter]:backdrop-blur-[40px] max-[1100px]:supports-[backdrop-filter]:backdrop-saturate-[205%]",
+      "absolute left-1/2 top-1/2 z-20 flex h-[58px] w-[460px] -translate-x-1/2 -translate-y-1/2 items-stretch gap-0 rounded-full border border-white/75 bg-[rgba(174,205,185,0.34)] p-[5px] shadow-[0_14px_38px_rgba(27,28,25,0.16)] max-[1100px]:fixed max-[1100px]:top-auto max-[1100px]:bottom-[calc(12px_+_env(safe-area-inset-bottom))] max-[1100px]:left-[12px] max-[1100px]:right-[12px] max-[1100px]:h-[72px] max-[1100px]:w-auto max-[1100px]:translate-x-0 max-[1100px]:translate-y-0 max-[1100px]:bg-[rgba(174,205,185,0.34)] max-[1100px]:shadow-[0_16px_42px_rgba(27,28,25,0.20)]",
     tabButton:
       "relative z-[2] flex min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-transparent px-2 text-[12px] font-medium text-[#505b52] transition-[color,transform] duration-[180ms] hover:text-green-dark max-[1100px]:min-h-[60px] max-[1100px]:flex-col max-[1100px]:gap-[4px] max-[1100px]:px-[3px] max-[1100px]:py-[5px] max-[1100px]:text-[10px]",
     tabActive:
       "font-semibold text-[#354a3e]",
     tabIndicator:
-      "pointer-events-none absolute top-[5px] bottom-[5px] left-[5px] z-0 w-[calc((100%-10px)/4)] rounded-full border border-white/95 bg-[linear-gradient(135deg,rgba(255,255,255,0.68),rgba(210,231,216,0.34))] shadow-[0_4px_14px_rgba(27,28,25,0.13),inset_0_1px_0_rgba(255,255,255,1),inset_0_-1px_0_rgba(73,101,70,0.10)] transition-transform duration-[360ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] supports-[backdrop-filter]:backdrop-blur-[22px]",
+      "pointer-events-none !absolute top-[5px] bottom-[5px] left-[5px] z-0 w-[calc((100%-10px)/4)] rounded-full border border-white/85 bg-[linear-gradient(135deg,rgba(255,255,255,0.62),rgba(210,231,216,0.30))] shadow-[0_4px_14px_rgba(27,28,25,0.13)] transition-transform duration-[360ms] ease-[cubic-bezier(0.2,0.8,0.2,1)]",
     tabSpecular:
       "pointer-events-none absolute inset-[1px] z-[1] rounded-[inherit] bg-[linear-gradient(180deg,rgba(255,255,255,0.78),rgba(255,255,255,0.18)_38%,rgba(184,216,196,0.10)_72%,transparent)]",
     tabIcon: "size-[18px] shrink-0 max-[1100px]:size-[21px]",
@@ -105,12 +111,17 @@ export const tw = {
       "m-0 max-w-none text-[12px] leading-[1.5] text-muted max-[520px]:max-w-[240px] max-[520px]:text-[10px]",
     emotionGrid:
       "flex flex-wrap gap-[9px] max-[520px]:gap-2",
+    emotionGlass:
+      "max-w-full rounded-full border border-[#c2c8c1]/65 bg-[rgba(255,255,255,0.55)] shadow-[0_3px_10px_rgba(27,28,25,0.06)] has-[:enabled:hover]:border-[var(--emotion-color)] has-[:enabled:hover]:shadow-[0_5px_14px_rgba(27,28,25,0.09)]",
     emotion:
-      "relative flex min-h-[49px] w-fit max-w-full cursor-pointer items-center gap-[10px] rounded-full border border-[#c2c8c1]/70 bg-white px-[16px] py-[10px] text-left text-[13px] text-[#424843] transition-[border-color,background,transform,box-shadow] duration-[140ms] hover:-translate-y-px hover:border-[var(--emotion-color)] hover:shadow-[0_3px_9px_rgba(27,28,25,0.06)] max-[520px]:min-h-[46px] max-[520px]:gap-2 max-[520px]:px-[12px] max-[520px]:py-2 max-[520px]:text-[12px]",
+      "min-h-[49px] w-fit max-w-full justify-start gap-[10px] px-[16px] py-[10px] text-left text-[13px] text-[#424843] max-[520px]:min-h-[46px] max-[520px]:gap-2 max-[520px]:px-[12px] max-[520px]:py-2 max-[520px]:text-[12px]",
+    emotionSelectedGlass:
+      "border-[1.5px] border-[var(--emotion-color)] bg-[color-mix(in_srgb,var(--emotion-color)_26%,rgba(255,255,255,0.72))] shadow-[0_4px_14px_color-mix(in_srgb,var(--emotion-color)_28%,transparent)]",
     emotionSelected:
-      "border-[var(--emotion-color)] bg-[color-mix(in_srgb,var(--emotion-color)_12%,white)] font-semibold text-[#1b1c19]",
+      "font-semibold text-[#1b1c19]",
     emotionDot: "size-3 shrink-0 rounded-full bg-[var(--emotion-color)]",
-    selectedCheck: "ml-auto text-[13px] text-[var(--emotion-color)]",
+    selectedCheck:
+      "ml-auto grid size-[18px] shrink-0 place-items-center rounded-full bg-[var(--emotion-color)] text-[10px] font-bold leading-none text-white shadow-[0_1px_4px_rgba(27,28,25,0.18)]",
     emptyEmotions:
       "rounded-xl border border-dashed border-[#c2c8c1] p-6 text-center text-muted",
     emptyEmotionsCopy: "mb-3 text-[13px]",
@@ -144,8 +155,10 @@ export const tw = {
       "mt-[9px] mb-2 font-serif text-[clamp(32px,4.2vw,45px)] font-medium leading-[1.08] tracking-[-0.035em] max-[520px]:text-[29px]",
     yearControls:
       "flex shrink-0 items-center gap-[13px] font-serif text-[22px] text-green-dark max-[520px]:gap-[7px] max-[520px]:pb-[3px] max-[520px]:text-[18px]",
+    roundControlGlass:
+      "size-[34px] rounded-full border border-[#c2c8c1]/65 bg-[rgba(255,255,255,0.55)] shadow-[0_3px_10px_rgba(27,28,25,0.07)] has-[:enabled:hover]:border-[#727973]/70 has-[:enabled:hover]:bg-[rgba(245,243,238,0.78)] max-[520px]:size-[29px]",
     roundControl:
-      "grid size-[34px] cursor-pointer place-items-center rounded-full border border-line bg-white font-sans text-[22px] leading-none transition-[background,border-color] duration-[140ms] hover:enabled:border-[#727973] hover:enabled:bg-[#f5f3ee] disabled:cursor-not-allowed disabled:opacity-[0.58] max-[520px]:size-[29px] max-[520px]:text-[19px]",
+      "grid place-items-center font-sans text-[22px] leading-none max-[520px]:text-[19px]",
     yearSummary:
       "mb-[17px] flex items-center gap-2 text-[12px] text-muted",
     summaryNumber: "font-serif text-[26px] text-green",
@@ -199,8 +212,10 @@ export const tw = {
       "mb-1 font-serif text-[15px] font-medium text-[#454e47] max-[520px]:text-[13px]",
     colorValue: "text-[9px] tracking-[0.04em] text-[#9da097]",
     settingActions: "flex shrink-0 gap-[7px] max-[520px]:gap-1",
+    iconTextButtonGlass:
+      "rounded-full border border-[#c2c8c1]/65 bg-[rgba(255,255,255,0.55)] shadow-[0_3px_10px_rgba(27,28,25,0.06)] has-[:enabled:hover]:border-[#727973]/70 has-[:enabled:hover]:bg-[rgba(245,243,238,0.78)]",
     iconTextButton:
-      "cursor-pointer rounded-full border border-[#c2c8c1] bg-white px-[12px] py-[8px] text-[11px] text-green-dark transition-[background,border-color] duration-[140ms] hover:enabled:border-[#727973] hover:enabled:bg-[#f5f3ee] disabled:cursor-not-allowed disabled:opacity-[0.58] max-[520px]:gap-1 max-[520px]:p-[6px] max-[520px]:text-[10px]",
+      "px-[12px] py-[8px] text-[11px] font-medium text-green-dark max-[520px]:gap-1 max-[520px]:p-[6px] max-[520px]:text-[10px]",
     editForm:
       "grid w-full grid-cols-[minmax(130px,1fr)_100px_auto] items-end gap-3 max-[760px]:grid-cols-[minmax(0,1fr)_76px] max-[520px]:gap-2",
     settingEditForm:
