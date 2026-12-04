@@ -1,10 +1,8 @@
-import { memo, useMemo, useState, type CSSProperties } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import {
   dateFromKey,
   dateKey,
   formatFullDate,
-  getMonthCalendarDays,
-  weekdayLabels,
 } from "../lib/dates";
 import { cx, tw } from "../lib/tw";
 import { getYearEmotionPercentages } from "../lib/entries";
@@ -20,7 +18,7 @@ type CalendarTabProps = {
   onYearChange: (year: number) => void;
 };
 
-const monthFormatter = new Intl.DateTimeFormat("en", { month: "long" });
+const monthFormatter = new Intl.DateTimeFormat("en", { month: "short" });
 
 function entryBackgroundStyle(
   entry: JournalEntry | undefined,
@@ -40,75 +38,6 @@ function entryBackgroundStyle(
     .join(", ");
   return { "--entry-background": `linear-gradient(135deg, ${colorStops})` } as CSSProperties;
 }
-
-const MonthCard = memo(function MonthCard({
-  year,
-  monthIndex,
-  entries,
-  emotionById,
-  todayKey,
-  selectedDateInMonth,
-  onSelectDate,
-}: {
-  year: number;
-  monthIndex: number;
-  entries: Record<string, JournalEntry>;
-  emotionById: Map<string, UserEmotion>;
-  todayKey: string;
-  selectedDateInMonth: string | null;
-  onSelectDate: (key: string) => void;
-}) {
-  const { title, cells } = useMemo(() => {
-    const monthTitle = monthFormatter.format(new Date(year, monthIndex, 1));
-    const monthCells = getMonthCalendarDays(year, monthIndex).map((day, index) => {
-      if (day === null) return { day: null, key: `blank-${index}`, fullDate: "" };
-      const key = dateKey(new Date(year, monthIndex, day));
-      return { day, key, fullDate: formatFullDate(dateFromKey(key)) };
-    });
-    return { title: monthTitle, cells: monthCells };
-  }, [year, monthIndex]);
-
-  return (
-    <section className={tw.calendar.monthCard} aria-label={title}>
-      <h2 className={tw.calendar.monthTitle}>{title}</h2>
-      <div className={cx(tw.calendar.miniCalendar, tw.calendar.weekdays)} aria-hidden="true">
-        {weekdayLabels.map((weekday, index) => (
-          <span key={`${weekday}-${index}`} className={tw.calendar.weekday}>{weekday}</span>
-        ))}
-      </div>
-      <div className={tw.calendar.miniCalendar}>
-        {cells.map((cell) => {
-          if (cell.day === null) {
-            return <span className={cx(tw.calendar.miniDay, tw.calendar.blankDay)} key={cell.key} />;
-          }
-          const entry = entries[cell.key];
-          const isSelected = selectedDateInMonth === cell.key;
-          const emotionNames = entry?.emotion_ids
-            .map((id) => emotionById.get(id)?.name)
-            .filter((name): name is string => Boolean(name));
-          return (
-            <button
-              className={cx(
-                tw.calendar.miniDay,
-                entry && tw.calendar.entryDay,
-                isSelected && tw.calendar.selectedDay,
-                todayKey === cell.key && tw.calendar.todayDay,
-              )}
-              key={cell.key}
-              type="button"
-              aria-label={`${cell.fullDate}${emotionNames?.length ? `: ${emotionNames.join(", ")}` : entry ? ": mood recorded" : ": no check-in"}`}
-              aria-pressed={isSelected}
-              onClick={() => onSelectDate(cell.key)}
-              style={entryBackgroundStyle(entry, emotionById)}
-            >
-              {cell.day}
-            </button>
-          );
-        })}
-      </div>
-    </section>
-  );
-});
 
 export function CalendarTab({
   year,
@@ -177,37 +106,78 @@ export function CalendarTab({
       </div>
 
       {emotionShares.length > 0 && (
-        <div className={cx(tw.today.savedEmotionList, "mb-[17px]")} aria-label="Emotion breakdown for the year">
-          {emotionShares.map(({ emotion, percent }) => (
-            <span
-              className={tw.today.savedEmotion}
-              key={emotion.id}
-              style={{ "--emotion-color": emotion.color } as CSSProperties}
-            >
-              <i className={tw.today.savedEmotionDot} />
-              {emotion.name} <strong className="font-semibold text-[#1b1c19]">{percent}%</strong>
-            </span>
-          ))}
-        </div>
+        <section className={tw.calendar.emotionBreakdown} aria-label={`Emotion breakdown for ${year}`}>
+          <h2 className={tw.calendar.breakdownTitle}>Feelings this year</h2>
+          <div className={tw.today.savedEmotionList}>
+            {emotionShares.map(({ emotion, percent }) => (
+              <span
+                className={tw.today.savedEmotion}
+                key={emotion.id}
+                style={{ "--emotion-color": emotion.color } as CSSProperties}
+              >
+                <i className={tw.today.savedEmotionDot} />
+                {emotion.name} <strong className="font-semibold text-[#1b1c19]">{percent}%</strong>
+              </span>
+            ))}
+          </div>
+        </section>
       )}
 
       {loading && <p className={tw.calendar.status} role="status">Gathering your year…</p>}
       <div className={cx(tw.calendar.yearGrid, loading && tw.calendar.yearGridLoading)}>
-        {Array.from({ length: 12 }, (_, monthIndex) => {
-          const monthPrefix = `${year}-${String(monthIndex + 1).padStart(2, "0")}-`;
-          return (
-            <MonthCard
-              key={`${year}-${monthIndex}`}
-              year={year}
-              monthIndex={monthIndex}
-              entries={entries}
-              emotionById={emotionById}
-              todayKey={todayKey}
-              selectedDateInMonth={selectedDate.startsWith(monthPrefix) ? selectedDate : null}
-              onSelectDate={setSelectedDate}
-            />
-          );
-        })}
+        <table className={tw.calendar.yearMatrix}>
+          <thead>
+            <tr>
+              <th className={tw.calendar.matrixCorner} scope="col">Day</th>
+              {Array.from({ length: 12 }, (_, monthIndex) => (
+                <th className={tw.calendar.monthHeader} key={monthIndex} scope="col">
+                  <abbr title={new Intl.DateTimeFormat("en", { month: "long" }).format(new Date(year, monthIndex, 1))}>
+                    {monthFormatter.format(new Date(year, monthIndex, 1))}
+                  </abbr>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {Array.from({ length: 31 }, (_, dayIndex) => {
+              const day = dayIndex + 1;
+              return (
+                <tr key={day}>
+                  <th className={tw.calendar.dayHeader} scope="row">{day}</th>
+                  {Array.from({ length: 12 }, (_, monthIndex) => {
+                    const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
+                    if (day > daysInMonth) return <td className={tw.calendar.matrixCell} key={monthIndex} />;
+
+                    const key = dateKey(new Date(year, monthIndex, day));
+                    const entry = entries[key];
+                    const isSelected = selectedDate === key;
+                    const emotionNames = entry?.emotion_ids
+                      .map((id) => emotionById.get(id)?.name)
+                      .filter((name): name is string => Boolean(name));
+
+                    return (
+                      <td className={tw.calendar.matrixCell} key={monthIndex}>
+                        <button
+                          className={cx(
+                            tw.calendar.matrixDay,
+                            entry && tw.calendar.entryDay,
+                            isSelected && tw.calendar.selectedDay,
+                            todayKey === key && tw.calendar.todayDay,
+                          )}
+                          type="button"
+                          aria-label={`${formatFullDate(dateFromKey(key))}${emotionNames?.length ? `: ${emotionNames.join(", ")}` : entry ? ": mood recorded" : ": no check-in"}`}
+                          aria-pressed={isSelected}
+                          onClick={() => setSelectedDate(key)}
+                          style={entryBackgroundStyle(entry, emotionById)}
+                        />
+                      </td>
+                    );
+                  })}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </div>
 
       <div className={tw.calendar.detailCard} aria-live="polite">

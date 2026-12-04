@@ -165,20 +165,18 @@ export const tw = {
     summaryNumber: "font-serif text-[26px] text-green",
     status: "mb-3 text-[11px] text-muted",
     yearGrid:
-      "grid grid-cols-4 gap-[14px] max-[1100px]:grid-cols-3 max-[760px]:grid-cols-2 max-[760px]:gap-[10px] max-[520px]:gap-2 max-[380px]:grid-cols-1",
+      "mb-[17px] overflow-x-auto overscroll-x-contain rounded-[14px]",
     yearGridLoading: "opacity-[0.65]",
-    monthCard:
-      "min-w-0 rounded-[14px] border border-[#c2c8c1]/60 bg-white px-[13px] pt-4 pb-[13px] shadow-[0_3px_9px_rgba(27,28,25,0.045)] max-[760px]:px-[10px] max-[760px]:pt-[14px] max-[760px]:pb-[11px] max-[520px]:rounded-xl max-[520px]:px-2 max-[520px]:pt-3 max-[520px]:pb-[9px] max-[380px]:px-3 max-[380px]:pt-[13px] max-[380px]:pb-[10px]",
-    monthTitle:
-      "mb-[9px] ml-[2px] font-serif text-[15px] font-medium text-[#1b1c19] max-[520px]:mb-[6px] max-[520px]:text-[13px]",
-    weekdays:
-      "mb-[5px] text-[9px] text-muted max-[520px]:text-[8px]",
-    weekday: "grid h-[18px] w-full place-items-center",
-    miniCalendar:
-      "grid grid-cols-[repeat(7,minmax(0,1fr))] justify-items-center gap-x-px gap-y-[3px] max-[520px]:gap-y-[2px]",
-    miniDay:
-      "grid size-[25px] cursor-pointer place-items-center rounded-lg border border-transparent bg-transparent text-[10px] leading-none text-[#424843] transition-[border-color,transform] duration-[130ms] hover:scale-[1.08] hover:border-[#727973] max-[520px]:h-6 max-[520px]:w-[min(25px,100%)] max-[520px]:rounded-[7px] max-[520px]:text-[9px] max-[380px]:h-[27px] max-[380px]:w-[31px]",
-    blankDay: "cursor-default",
+    emotionBreakdown: "mb-[17px]",
+    breakdownTitle: "mb-2 text-[11px] font-medium text-muted",
+    yearMatrix:
+      "w-full min-w-[540px] table-fixed border-separate border-spacing-[2px_3px] rounded-[14px] border border-[#c2c8c1]/60 bg-white px-2 py-2 shadow-[0_3px_9px_rgba(27,28,25,0.045)]",
+    matrixCorner: "w-[34px] text-center text-[10px] font-medium text-muted",
+    monthHeader: "h-[23px] text-center text-[10px] font-medium text-muted",
+    dayHeader: "w-[34px] text-center text-[10px] font-normal text-muted",
+    matrixCell: "p-0 text-center",
+    matrixDay:
+      "mx-auto block h-[24px] w-full max-w-[32px] cursor-pointer rounded-[7px] border border-transparent bg-transparent transition-[border-color,transform] duration-[130ms] hover:scale-[1.08] hover:border-[#727973]",
     entryDay:
       "bg-[image:var(--entry-background)] font-bold text-[#1b1c19] text-shadow-[0_1px_2px_rgba(255,255,255,0.78)]",
     todayDay: "border-green",
