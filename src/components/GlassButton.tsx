@@ -1,49 +1,27 @@
 import type { ButtonHTMLAttributes } from "react";
-import { Glass, type GlassOptics } from "@samasante/liquid-glass";
 import { cx } from "../lib/tw";
 
-const DEFAULT_BUTTON_OPTICS: Partial<GlassOptics> = {
-  frost: 10,
-  saturate: 1.4,
-  brightness: 0,
-  specular: 0.7,
-  bend: 0.18,
-  depth: 0.3,
-  curvature: 0.2,
-};
-
-/** Renders a native `<button>` inside a `@samasante/liquid-glass` `<Glass>` lens. */
+/** Renders a frosted-glass native `<button>` styled with CSS backdrop blur. */
 export function GlassButton({
   className,
   glassClassName,
-  optics,
-  style,
   type = "button",
   children,
   ...props
 }: ButtonHTMLAttributes<HTMLButtonElement> & {
   glassClassName?: string;
-  optics?: Partial<GlassOptics>;
 }) {
   return (
-    <Glass
+    <button
+      type={type}
       className={cx(
-        "transition-[transform,box-shadow,background,border-color] duration-[160ms] has-[:enabled:hover]:-translate-y-px has-[:disabled]:opacity-[0.58]",
+        "inline-flex cursor-pointer items-center justify-center backdrop-blur-md transition-[transform,box-shadow,background,border-color] duration-[160ms] enabled:hover:-translate-y-px disabled:cursor-not-allowed disabled:opacity-[0.58]",
         glassClassName,
+        className,
       )}
-      optics={optics ? { ...DEFAULT_BUTTON_OPTICS, ...optics } : DEFAULT_BUTTON_OPTICS}
-      style={{ display: "inline-flex", ...style }}
+      {...props}
     >
-      <button
-        type={type}
-        className={cx(
-          "inline-flex size-full cursor-pointer items-center justify-center rounded-[inherit] border-0 bg-transparent text-inherit disabled:cursor-not-allowed",
-          className,
-        )}
-        {...props}
-      >
-        {children}
-      </button>
-    </Glass>
+      {children}
+    </button>
   );
 }

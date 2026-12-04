@@ -13,14 +13,9 @@ import { ProfileTab } from "./components/ProfileTab";
 import { TodayTab } from "./components/TodayTab";
 import { useJournalData } from "./hooks/useJournalData";
 import { useTodayKey } from "./hooks/useTodayKey";
+import { getErrorMessage } from "./lib/errors";
 import { supabase } from "./lib/supabase";
 import { cx, tw } from "./lib/tw";
-
-function getErrorMessage(error: unknown): string {
-  return error instanceof Error
-    ? error.message
-    : "Something went wrong. Please try again.";
-}
 
 function App() {
   const [session, setSession] = useState<Session | null>(null);
@@ -164,66 +159,48 @@ function JournalScreen({ session }: { session: Session }) {
 
       <div className={tw.app.tabContent}>
         <div
-          id="tabpanel-today"
+          id={`tabpanel-${tab}`}
           role="tabpanel"
-          aria-labelledby="nav-today"
+          aria-labelledby={`nav-${tab}`}
           tabIndex={0}
-          hidden={tab !== "today"}
         >
-          <TodayTab
-            today={today}
-            entry={entries[today]}
-            emotions={emotions}
-            onSave={saveToday}
-            onManageEmotions={() => setTab("custom")}
-          />
-        </div>
-        <div
-          id="tabpanel-calendar"
-          role="tabpanel"
-          aria-labelledby="nav-calendar"
-          tabIndex={0}
-          hidden={tab !== "calendar"}
-        >
-          <CalendarTab
-            year={year}
-            entries={entries}
-            emotions={emotions}
-            loading={entriesLoading}
-            onYearChange={setYear}
-          />
-        </div>
-        <div
-          id="tabpanel-custom"
-          role="tabpanel"
-          aria-labelledby="nav-custom"
-          tabIndex={0}
-          hidden={tab !== "custom"}
-        >
-          <EmotionsTab
-            emotions={emotions}
-            onSave={saveEmotion}
-            onToggleActive={toggleEmotionActive}
-          />
-        </div>
-        <div
-          id="tabpanel-profile"
-          role="tabpanel"
-          aria-labelledby="nav-profile"
-          tabIndex={0}
-          hidden={tab !== "profile"}
-        >
-          {profile ? (
-            <ProfileTab
-              profile={profile}
-              email={session.user.email ?? ""}
-              avatarUrl={avatarUrl}
-              onSave={saveProfile}
-              onUploadAvatar={uploadAvatar}
+          {tab === "today" && (
+            <TodayTab
+              today={today}
+              entry={entries[today]}
+              emotions={emotions}
+              onSave={saveToday}
+              onManageEmotions={() => setTab("custom")}
             />
-          ) : (
-            <p className={tw.app.emptyState}>Your profile is not available yet.</p>
           )}
+          {tab === "calendar" && (
+            <CalendarTab
+              year={year}
+              entries={entries}
+              emotions={emotions}
+              loading={entriesLoading}
+              onYearChange={setYear}
+            />
+          )}
+          {tab === "custom" && (
+            <EmotionsTab
+              emotions={emotions}
+              onSave={saveEmotion}
+              onToggleActive={toggleEmotionActive}
+            />
+          )}
+          {tab === "profile" &&
+            (profile ? (
+              <ProfileTab
+                profile={profile}
+                email={session.user.email ?? ""}
+                avatarUrl={avatarUrl}
+                onSave={saveProfile}
+                onUploadAvatar={uploadAvatar}
+              />
+            ) : (
+              <p className={tw.app.emptyState}>Your profile is not available yet.</p>
+            ))}
         </div>
       </div>
 

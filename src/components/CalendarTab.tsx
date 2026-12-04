@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { memo, useMemo, useState, type CSSProperties } from "react";
 import {
   dateFromKey,
   dateKey,
@@ -8,6 +8,7 @@ import {
 } from "../lib/dates";
 import { cx, tw } from "../lib/tw";
 import type { JournalEntry, UserEmotion } from "../types";
+import { EmotionPillList } from "./EmotionPillList";
 import { GlassButton } from "./GlassButton";
 
 type CalendarTabProps = {
@@ -20,6 +21,94 @@ type CalendarTabProps = {
 
 const monthFormatter = new Intl.DateTimeFormat("en", { month: "long" });
 
+function entryBackgroundStyle(
+  entry: JournalEntry | undefined,
+  emotionById: Map<string, UserEmotion>,
+): CSSProperties | undefined {
+  if (!entry) return undefined;
+  const linkedColors = entry.emotion_ids
+    .map((id) => emotionById.get(id)?.color)
+    .filter((color): color is string => Boolean(color));
+  const colors = linkedColors.length ? linkedColors : [entry.color];
+  const colorStops = colors
+    .map((color, index) => {
+      const start = (index / colors.length) * 100;
+      const end = ((index + 1) / colors.length) * 100;
+      return `${color} ${start}% ${end}%`;
+    })
+    .join(", ");
+  return { "--entry-background": `linear-gradient(135deg, ${colorStops})` } as CSSProperties;
+}
+
+const MonthCard = memo(function MonthCard({
+  year,
+  monthIndex,
+  entries,
+  emotionById,
+  todayKey,
+  selectedDateInMonth,
+  onSelectDate,
+}: {
+  year: number;
+  monthIndex: number;
+  entries: Record<string, JournalEntry>;
+  emotionById: Map<string, UserEmotion>;
+  todayKey: string;
+  selectedDateInMonth: string | null;
+  onSelectDate: (key: string) => void;
+}) {
+  const { title, cells } = useMemo(() => {
+    const monthTitle = monthFormatter.format(new Date(year, monthIndex, 1));
+    const monthCells = getMonthCalendarDays(year, monthIndex).map((day, index) => {
+      if (day === null) return { day: null, key: `blank-${index}`, fullDate: "" };
+      const key = dateKey(new Date(year, monthIndex, day));
+      return { day, key, fullDate: formatFullDate(dateFromKey(key)) };
+    });
+    return { title: monthTitle, cells: monthCells };
+  }, [year, monthIndex]);
+
+  return (
+    <section className={tw.calendar.monthCard} aria-label={title}>
+      <h2 className={tw.calendar.monthTitle}>{title}</h2>
+      <div className={cx(tw.calendar.miniCalendar, tw.calendar.weekdays)} aria-hidden="true">
+        {weekdayLabels.map((weekday, index) => (
+          <span key={`${weekday}-${index}`} className={tw.calendar.weekday}>{weekday}</span>
+        ))}
+      </div>
+      <div className={tw.calendar.miniCalendar}>
+        {cells.map((cell) => {
+          if (cell.day === null) {
+            return <span className={cx(tw.calendar.miniDay, tw.calendar.blankDay)} key={cell.key} />;
+          }
+          const entry = entries[cell.key];
+          const isSelected = selectedDateInMonth === cell.key;
+          const emotionNames = entry?.emotion_ids
+            .map((id) => emotionById.get(id)?.name)
+            .filter((name): name is string => Boolean(name));
+          return (
+            <button
+              className={cx(
+                tw.calendar.miniDay,
+                entry && tw.calendar.entryDay,
+                isSelected && tw.calendar.selectedDay,
+                todayKey === cell.key && tw.calendar.todayDay,
+              )}
+              key={cell.key}
+              type="button"
+              aria-label={`${cell.fullDate}${emotionNames?.length ? `: ${emotionNames.join(", ")}` : entry ? ": mood recorded" : ": no check-in"}`}
+              aria-pressed={isSelected}
+              onClick={() => onSelectDate(cell.key)}
+              style={entryBackgroundStyle(entry, emotionById)}
+            >
+              {cell.day}
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+});
+
 export function CalendarTab({
   year,
   entries,
@@ -27,29 +116,24 @@ export function CalendarTab({
   loading,
   onYearChange,
 }: CalendarTabProps) {
-  const [selectedDate, setSelectedDate] = useState(() => dateKey(new Date()));
+  const todayKey = dateKey(new Date());
+  const currentYear = new Date().getFullYear();
+  const [selectedDate, setSelectedDate] = useState(() =>
+    year === currentYear ? todayKey : `${year}-01-01`,
+  );
   const emotionById = useMemo(
     () => new Map(emotions.map((emotion) => [emotion.id, emotion])),
     [emotions],
   );
   const selectedEntry = entries[selectedDate];
-  const loggedDays = Object.keys(entries).filter((entryDate) =>
-    entryDate.startsWith(`${year}-`),
-  ).length;
-  const currentYear = new Date().getFullYear();
+  const loggedDays = useMemo(
+    () => Object.keys(entries).filter((entryDate) => entryDate.startsWith(`${year}-`)).length,
+    [entries, year],
+  );
 
-  useEffect(() => {
-    setSelectedDate(
-      year === currentYear ? dateKey(new Date()) : `${year}-01-01`,
-    );
-  }, [currentYear, year]);
-
-  function colorsFor(entry: JournalEntry | undefined): string[] {
-    if (!entry) return [];
-    const linkedColors = entry.emotion_ids
-      .map((id) => emotionById.get(id)?.color)
-      .filter((color): color is string => Boolean(color));
-    return linkedColors.length ? linkedColors : [entry.color];
+  function handleYearChange(nextYear: number) {
+    setSelectedDate(nextYear === currentYear ? todayKey : `${nextYear}-01-01`);
+    onYearChange(nextYear);
   }
 
   return (
@@ -65,7 +149,7 @@ export function CalendarTab({
             glassClassName={tw.calendar.roundControlGlass}
             className={tw.calendar.roundControl}
             aria-label="Previous year"
-            onClick={() => onYearChange(year - 1)}
+            onClick={() => handleYearChange(year - 1)}
           >
             ‹
           </GlassButton>
@@ -75,7 +159,7 @@ export function CalendarTab({
             className={tw.calendar.roundControl}
             aria-label="Next year"
             disabled={year >= currentYear}
-            onClick={() => onYearChange(year + 1)}
+            onClick={() => handleYearChange(year + 1)}
           >
             ›
           </GlassButton>
@@ -90,63 +174,18 @@ export function CalendarTab({
       {loading && <p className={tw.calendar.status} role="status">Gathering your year…</p>}
       <div className={cx(tw.calendar.yearGrid, loading && tw.calendar.yearGridLoading)}>
         {Array.from({ length: 12 }, (_, monthIndex) => {
-          const monthDays = getMonthCalendarDays(year, monthIndex);
+          const monthPrefix = `${year}-${String(monthIndex + 1).padStart(2, "0")}-`;
           return (
-            <section
-              className={tw.calendar.monthCard}
+            <MonthCard
               key={`${year}-${monthIndex}`}
-              aria-label={monthFormatter.format(new Date(year, monthIndex, 1))}
-            >
-              <h2 className={tw.calendar.monthTitle}>{monthFormatter.format(new Date(year, monthIndex, 1))}</h2>
-              <div className={cx(tw.calendar.miniCalendar, tw.calendar.weekdays)} aria-hidden="true">
-                {weekdayLabels.map((weekday, index) => (
-                  <span key={`${weekday}-${index}`} className={tw.calendar.weekday}>{weekday}</span>
-                ))}
-              </div>
-              <div className={tw.calendar.miniCalendar}>
-                {monthDays.map((day, index) => {
-                  if (day === null) {
-                    return <span className={cx(tw.calendar.miniDay, tw.calendar.blankDay)} key={`blank-${index}`} />;
-                  }
-                  const key = dateKey(new Date(year, monthIndex, day));
-                  const entry = entries[key];
-                  const colors = colorsFor(entry);
-                  const isSelected = selectedDate === key;
-                  const isToday = dateKey(new Date()) === key;
-                  const colorStops = colors
-                    .map((color, colorIndex) => {
-                      const start = (colorIndex / colors.length) * 100;
-                      const end = ((colorIndex + 1) / colors.length) * 100;
-                      return `${color} ${start}% ${end}%`;
-                    })
-                    .join(", ");
-                  const style = colorStops
-                    ? ({ "--entry-background": `linear-gradient(135deg, ${colorStops})` } as CSSProperties)
-                    : undefined;
-                  const emotionNames = entry?.emotion_ids
-                    .map((id) => emotionById.get(id)?.name)
-                    .filter((name): name is string => Boolean(name));
-                  return (
-                    <button
-                      className={cx(
-                        tw.calendar.miniDay,
-                        entry && tw.calendar.entryDay,
-                        isSelected && tw.calendar.selectedDay,
-                        isToday && tw.calendar.todayDay,
-                      )}
-                      key={key}
-                      type="button"
-                      aria-label={`${formatFullDate(dateFromKey(key))}${emotionNames?.length ? `: ${emotionNames.join(", ")}` : entry ? ": mood recorded" : ": no check-in"}`}
-                      aria-pressed={isSelected}
-                      onClick={() => setSelectedDate(key)}
-                      style={style}
-                    >
-                      {day}
-                    </button>
-                  );
-                })}
-              </div>
-            </section>
+              year={year}
+              monthIndex={monthIndex}
+              entries={entries}
+              emotionById={emotionById}
+              todayKey={todayKey}
+              selectedDateInMonth={selectedDate.startsWith(monthPrefix) ? selectedDate : null}
+              onSelectDate={setSelectedDate}
+            />
           );
         })}
       </div>
@@ -158,27 +197,12 @@ export function CalendarTab({
         </div>
         {selectedEntry ? (
           <div className={tw.calendar.detailContent}>
-            <div className={tw.today.savedEmotionList}>
-              {selectedEntry.emotion_ids
+            <EmotionPillList
+              emotions={selectedEntry.emotion_ids
                 .map((id) => emotionById.get(id))
-                .filter((emotion): emotion is UserEmotion => Boolean(emotion))
-                .map((emotion) => (
-                  <span
-                    className={tw.today.savedEmotion}
-                    key={emotion.id}
-                    style={{ "--emotion-color": emotion.color } as CSSProperties}
-                  >
-                    <i className={tw.today.savedEmotionDot} />
-                    {emotion.name}
-                  </span>
-                ))}
-              {!selectedEntry.emotion_ids.length && (
-                <span className={tw.calendar.legacyEmotion}>
-                  <i className={tw.today.savedEmotionDot} style={{ backgroundColor: selectedEntry.color }} />
-                  Mood recorded
-                </span>
-              )}
-            </div>
+                .filter((emotion): emotion is UserEmotion => Boolean(emotion))}
+              fallbackColor={selectedEntry.color}
+            />
             {selectedEntry.note && <p className={tw.calendar.note}>{selectedEntry.note}</p>}
           </div>
         ) : (

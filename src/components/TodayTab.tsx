@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent, type CSSProperties } from "react";
 import { dateFromKey, formatFullDate } from "../lib/dates";
 import { cx, tw } from "../lib/tw";
 import type { JournalEntry, UserEmotion } from "../types";
+import { EmotionPillList } from "./EmotionPillList";
 import { GlassButton } from "./GlassButton";
 
 type TodayTabProps = {
@@ -30,7 +31,7 @@ export function TodayTab({
     setNote(entry?.note ?? "");
     setSaved(false);
     setError("");
-  }, [entry?.id]);
+  }, [today, entry?.id]);
 
   const activeEmotions = emotions.filter((emotion) => emotion.is_active);
   const originalIds = entry?.emotion_ids ?? [];
@@ -184,21 +185,11 @@ export function TodayTab({
       {entry && (
         <div className={tw.today.savedSummary} aria-label="Today’s reflection">
           <span className={tw.shared.eyebrow}>TODAY’S REFLECTION</span>
-          <div className={tw.today.savedEmotionList}>
-            {entry.emotion_ids
+          <EmotionPillList
+            emotions={entry.emotion_ids
               .map((id) => emotions.find((emotion) => emotion.id === id))
-              .filter((emotion): emotion is UserEmotion => Boolean(emotion))
-              .map((emotion) => (
-                <span
-                  className={tw.today.savedEmotion}
-                  key={emotion.id}
-                  style={{ "--emotion-color": emotion.color } as CSSProperties}
-                >
-                  <i className={tw.today.savedEmotionDot} />
-                  {emotion.name}
-                </span>
-              ))}
-          </div>
+              .filter((emotion): emotion is UserEmotion => Boolean(emotion))}
+          />
           <p className={tw.today.savedNote}>
             {entry.note ? `“${entry.note}”` : "No note added yet."}
           </p>

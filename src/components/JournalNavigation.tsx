@@ -1,26 +1,5 @@
-import type { KeyboardEvent } from "react";
-import type { CSSProperties } from "react";
-import { Glass, type GlassOptics } from "@samasante/liquid-glass";
+import type { CSSProperties, KeyboardEvent } from "react";
 import { cx, tw } from "../lib/tw";
-
-const TAB_BAR_OPTICS: Partial<GlassOptics> = {
-  frost: 18,
-  saturate: 1.85,
-  brightness: 0.14,
-  specular: 1.15,
-  bend: 0.24,
-  depth: 0.35,
-  curvature: 0.22,
-};
-
-const TAB_INDICATOR_OPTICS: Partial<GlassOptics> = {
-  frost: 8,
-  brightness: 0.24,
-  specular: 1.25,
-  bend: 0.2,
-  depth: 0.45,
-  curvature: 0.32,
-};
 
 export type TabKey = "today" | "calendar" | "custom" | "profile";
 
@@ -40,16 +19,13 @@ export function FloatingTabs({
 }) {
   const activeIndex = tabs.findIndex((tab) => tab.id === activeTab);
   return (
-    <Glass
-      className={tw.app.floatingTabs}
-      optics={TAB_BAR_OPTICS}
+    <div
+      className={cx(tw.app.floatingTabs, "backdrop-blur-xl backdrop-saturate-150")}
       role="tablist"
       aria-label="Journal sections"
-      style={{ display: "flex" }}
     >
-      <Glass
-        className={tw.app.tabIndicator}
-        optics={TAB_INDICATOR_OPTICS}
+      <span
+        className={cx(tw.app.tabIndicator, "backdrop-blur-md")}
         aria-hidden="true"
         style={{ transform: `translateX(${activeIndex * 100}%)` } as CSSProperties}
       />
@@ -62,7 +38,7 @@ export function FloatingTabs({
           onSelect={onSelect}
         />
       ))}
-    </Glass>
+    </div>
   );
 }
 

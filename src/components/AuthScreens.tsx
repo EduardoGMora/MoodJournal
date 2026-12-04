@@ -1,13 +1,8 @@
 import { useState, type FormEvent } from "react";
+import { getErrorMessage } from "../lib/errors";
 import { supabase } from "../lib/supabase";
 import { cx, tw } from "../lib/tw";
 import { GlassButton } from "./GlassButton";
-
-function getErrorMessage(error: unknown): string {
-  return error instanceof Error
-    ? error.message
-    : "Something went wrong. Please try again.";
-}
 
 export function SetupScreen() {
   return (

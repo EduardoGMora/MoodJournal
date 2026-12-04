@@ -19,13 +19,13 @@ export const tw = {
     success: "text-[#4b7656]",
     message: "mt-[11px] text-[12px] leading-[1.45]",
     primaryButtonGlass:
-      "rounded-full border border-[#163323]/25 bg-[rgba(22,51,35,0.88)] shadow-[0_6px_18px_rgba(22,51,35,0.2)] has-[:enabled:hover]:bg-[rgba(48,77,59,0.92)] has-[:enabled:hover]:shadow-[0_9px_22px_rgba(22,51,35,0.26)]",
+      "rounded-full border border-[#163323]/25 bg-[rgba(22,51,35,0.88)] shadow-[0_6px_18px_rgba(22,51,35,0.2)] enabled:hover:bg-[rgba(48,77,59,0.92)] enabled:hover:shadow-[0_9px_22px_rgba(22,51,35,0.26)]",
     primaryButton:
       "min-h-[46px] px-[19px] text-[13px] font-semibold text-white",
     compactButton:
       "min-h-[39px] gap-[7px] whitespace-nowrap px-[14px]",
     subtleButtonGlass:
-      "rounded-full border border-[#c2c8c1]/65 bg-[rgba(255,255,255,0.55)] shadow-[0_4px_12px_rgba(27,28,25,0.06)] has-[:enabled:hover]:border-[#727973]/70 has-[:enabled:hover]:bg-[rgba(245,243,238,0.78)]",
+      "rounded-full border border-[#c2c8c1]/65 bg-[rgba(255,255,255,0.55)] shadow-[0_4px_12px_rgba(27,28,25,0.06)] enabled:hover:border-[#727973]/70 enabled:hover:bg-[rgba(245,243,238,0.78)]",
     subtleButton:
       "whitespace-nowrap px-[13px] py-[8px] text-[11px] font-medium text-green-dark max-[520px]:p-[7px] max-[520px]:text-[10px]",
     textButton:
@@ -45,7 +45,7 @@ export const tw = {
     accountArea:
       "flex min-w-0 flex-[0_1_auto] items-center gap-[15px] max-[520px]:gap-[9px]",
     accountProfileButtonGlass:
-      "size-[38px] shrink-0 overflow-hidden rounded-full border border-[#c2c8c1]/65 bg-[rgba(233,244,235,0.6)] shadow-[0_4px_12px_rgba(27,28,25,0.12)] has-[:enabled:hover]:shadow-[0_6px_15px_rgba(27,28,25,0.18)] max-[520px]:size-[34px]",
+      "size-[38px] shrink-0 overflow-hidden rounded-full border border-[#c2c8c1]/65 bg-[rgba(233,244,235,0.6)] shadow-[0_4px_12px_rgba(27,28,25,0.12)] enabled:hover:shadow-[0_6px_15px_rgba(27,28,25,0.18)] max-[520px]:size-[34px]",
     accountProfileButton:
       "grid place-items-center p-0 text-[14px] font-semibold text-green-dark",
     accountAvatar: "size-full rounded-full object-cover",
@@ -113,7 +113,7 @@ export const tw = {
     emotionGrid:
       "flex flex-wrap gap-[9px] max-[520px]:gap-2",
     emotionGlass:
-      "max-w-full rounded-full border border-[#c2c8c1]/65 bg-[rgba(255,255,255,0.55)] shadow-[0_3px_10px_rgba(27,28,25,0.06)] has-[:enabled:hover]:border-[var(--emotion-color)] has-[:enabled:hover]:shadow-[0_5px_14px_rgba(27,28,25,0.09)]",
+      "max-w-full rounded-full border border-[#c2c8c1]/65 bg-[rgba(255,255,255,0.55)] shadow-[0_3px_10px_rgba(27,28,25,0.06)] enabled:hover:border-[var(--emotion-color)] enabled:hover:shadow-[0_5px_14px_rgba(27,28,25,0.09)]",
     emotion:
       "min-h-[49px] w-fit max-w-full justify-start gap-[10px] px-[16px] py-[10px] text-left text-[13px] text-[#424843] max-[520px]:min-h-[46px] max-[520px]:gap-2 max-[520px]:px-[12px] max-[520px]:py-2 max-[520px]:text-[12px]",
     emotionSelectedGlass:
@@ -157,7 +157,7 @@ export const tw = {
     yearControls:
       "flex shrink-0 items-center gap-[13px] font-serif text-[22px] text-green-dark max-[520px]:gap-[7px] max-[520px]:pb-[3px] max-[520px]:text-[18px]",
     roundControlGlass:
-      "size-[34px] rounded-full border border-[#c2c8c1]/65 bg-[rgba(255,255,255,0.55)] shadow-[0_3px_10px_rgba(27,28,25,0.07)] has-[:enabled:hover]:border-[#727973]/70 has-[:enabled:hover]:bg-[rgba(245,243,238,0.78)] max-[520px]:size-[29px]",
+      "size-[34px] rounded-full border border-[#c2c8c1]/65 bg-[rgba(255,255,255,0.55)] shadow-[0_3px_10px_rgba(27,28,25,0.07)] enabled:hover:border-[#727973]/70 enabled:hover:bg-[rgba(245,243,238,0.78)] max-[520px]:size-[29px]",
     roundControl:
       "grid place-items-center font-sans text-[22px] leading-none max-[520px]:text-[19px]",
     yearSummary:
@@ -214,7 +214,7 @@ export const tw = {
     colorValue: "text-[9px] tracking-[0.04em] text-[#9da097]",
     settingActions: "flex shrink-0 gap-[7px] max-[520px]:gap-1",
     iconTextButtonGlass:
-      "rounded-full border border-[#c2c8c1]/65 bg-[rgba(255,255,255,0.55)] shadow-[0_3px_10px_rgba(27,28,25,0.06)] has-[:enabled:hover]:border-[#727973]/70 has-[:enabled:hover]:bg-[rgba(245,243,238,0.78)]",
+      "rounded-full border border-[#c2c8c1]/65 bg-[rgba(255,255,255,0.55)] shadow-[0_3px_10px_rgba(27,28,25,0.06)] enabled:hover:border-[#727973]/70 enabled:hover:bg-[rgba(245,243,238,0.78)]",
     iconTextButton:
       "px-[12px] py-[8px] text-[11px] font-medium text-green-dark max-[520px]:gap-1 max-[520px]:p-[6px] max-[520px]:text-[10px]",
     editForm:

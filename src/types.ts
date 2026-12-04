@@ -83,7 +83,15 @@ export type Database = {
           emotion_id?: string;
           created_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "mood_entry_emotions_entry_id_fkey";
+            columns: ["entry_id"];
+            isOneToOne: false;
+            referencedRelation: "mood_entries";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       user_emotions: {
         Row: UserEmotion;

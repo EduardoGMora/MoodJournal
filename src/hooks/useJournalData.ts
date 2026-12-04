@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { getYearRange } from "../lib/dates";
+import { mergeYearEntries } from "../lib/entries";
+import { getErrorMessage } from "../lib/errors";
 import { supabase } from "../lib/supabase";
 import type {
   JournalEntry,
@@ -10,12 +12,7 @@ import type {
 } from "../types";
 
 const avatarBucket = "mood-journal-avatars";
-
-function getErrorMessage(error: unknown): string {
-  return error instanceof Error
-    ? error.message
-    : "Something went wrong. Please try again.";
-}
+const avatarRefreshMs = 50 * 60 * 1000;
 
 function getDatabaseErrorMessage(error: { code?: string; message: string }): string {
   if (error.code === "23505") {
@@ -99,14 +96,13 @@ export function useJournalData({ session, today, year }: UseJournalDataOptions) 
     let active = true;
     setEntriesLoading(true);
     setEntriesError("");
-    setEntries({});
 
     void (async () => {
       try {
         const range = getYearRange(year);
         const { data: entryRows, error: entryError } = await supabase
           .from("mood_entries")
-          .select("*")
+          .select("*, mood_entry_emotions(emotion_id)")
           .eq("user_id", session.user.id)
           .gte("entry_date", range.start)
           .lte("entry_date", range.end)
@@ -117,36 +113,7 @@ export function useJournalData({ session, today, year }: UseJournalDataOptions) 
           return;
         }
 
-        const emotionIdsByEntry = new Map<string, string[]>();
-        if (entryRows.length) {
-          const { data: links, error: linkError } = await supabase
-            .from("mood_entry_emotions")
-            .select("entry_id,emotion_id")
-            .eq("user_id", session.user.id)
-            .in("entry_id", entryRows.map((entry) => entry.id));
-          if (!active) return;
-          if (linkError) {
-            setEntriesError(linkError.message);
-            return;
-          }
-          for (const link of links) {
-            const current = emotionIdsByEntry.get(link.entry_id) ?? [];
-            current.push(link.emotion_id);
-            emotionIdsByEntry.set(link.entry_id, current);
-          }
-        }
-
-        setEntries(
-          Object.fromEntries(
-            entryRows.map((entry) => [
-              entry.entry_date,
-              {
-                ...entry,
-                emotion_ids: emotionIdsByEntry.get(entry.id) ?? [],
-              },
-            ]),
-          ),
-        );
+        setEntries((current) => mergeYearEntries(current, year, entryRows));
       } catch (error) {
         if (!active) return;
         setEntriesError(getErrorMessage(error));
@@ -166,11 +133,15 @@ export function useJournalData({ session, today, year }: UseJournalDataOptions) 
       return;
     }
 
+    const client = supabase;
+    const avatarPath = profile.avatar_path;
     let active = true;
-    void supabase.storage
-      .from(avatarBucket)
-      .createSignedUrl(profile.avatar_path, 3600)
-      .then(({ data, error }) => {
+
+    async function refreshAvatarUrl() {
+      try {
+        const { data, error } = await client.storage
+          .from(avatarBucket)
+          .createSignedUrl(avatarPath, 3600);
         if (!active) return;
         if (error) {
           setAccountError(error.message);
@@ -178,14 +149,18 @@ export function useJournalData({ session, today, year }: UseJournalDataOptions) 
           return;
         }
         setAvatarUrl(data.signedUrl);
-      })
-      .catch((error: unknown) => {
+      } catch (error: unknown) {
         if (!active) return;
         setAccountError(getErrorMessage(error));
-      });
+      }
+    }
+
+    void refreshAvatarUrl();
+    const timer = window.setInterval(() => void refreshAvatarUrl(), avatarRefreshMs);
 
     return () => {
       active = false;
+      window.clearInterval(timer);
     };
   }, [profile?.avatar_path]);
 
@@ -333,16 +308,14 @@ export function useJournalData({ session, today, year }: UseJournalDataOptions) 
       path,
       3600,
     );
-    setProfile(data);
     if (signedUrlError) throw new Error(signedUrlError.message);
+    setProfile(data);
     setAvatarUrl(signedUrl.signedUrl);
 
     if (profile.avatar_path) {
       const { error: cleanupError } = await storage.remove([profile.avatar_path]);
       if (cleanupError) {
-        throw new Error(
-          `Your new picture is saved, but the previous picture could not be removed: ${cleanupError.message}`,
-        );
+        console.warn("Failed to remove previous avatar:", cleanupError.message);
       }
     }
   }

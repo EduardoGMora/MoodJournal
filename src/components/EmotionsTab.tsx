@@ -177,8 +177,8 @@ export function EmotionsTab({
       {isAdding && (
         <div className={tw.emotions.formCard}>
           <div>
-            <span className={tw.shared.eyebrow}>{isAdding ? "A NEW FEELING" : "EDIT FEELING"}</span>
-            <h2 className={tw.emotions.formCardTitle}>{isAdding ? "Give it a name and a color." : "Update your feeling."}</h2>
+            <span className={tw.shared.eyebrow}>A NEW FEELING</span>
+            <h2 className={tw.emotions.formCardTitle}>Give it a name and a color.</h2>
           </div>
           <EmotionForm
             name={name}

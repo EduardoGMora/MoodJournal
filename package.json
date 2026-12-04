@@ -7,10 +7,10 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "tsc --ignoreConfig --noEmit false --rootDir src --outDir /tmp/mood-journal-test --module commonjs --target es2022 --skipLibCheck src/lib/dates.ts src/lib/entries.ts && node --test tests/journal.test.cjs"
   },
   "dependencies": {
-    "@samasante/liquid-glass": "^0.1.1",
     "@supabase/supabase-js": "^2.120.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
