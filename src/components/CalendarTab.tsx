@@ -7,6 +7,7 @@ import {
   weekdayLabels,
 } from "../lib/dates";
 import { cx, tw } from "../lib/tw";
+import { getYearEmotionPercentages } from "../lib/entries";
 import type { JournalEntry, UserEmotion } from "../types";
 import { EmotionPillList } from "./EmotionPillList";
 import { GlassButton } from "./GlassButton";
@@ -130,6 +131,10 @@ export function CalendarTab({
     () => Object.keys(entries).filter((entryDate) => entryDate.startsWith(`${year}-`)).length,
     [entries, year],
   );
+  const emotionShares = useMemo(
+    () => getYearEmotionPercentages(entries, emotions, year),
+    [entries, emotions, year],
+  );
 
   function handleYearChange(nextYear: number) {
     setSelectedDate(nextYear === currentYear ? todayKey : `${nextYear}-01-01`);
@@ -170,6 +175,21 @@ export function CalendarTab({
         <span className={tw.calendar.summaryNumber}>{loggedDays}</span>
         <span>{loggedDays === 1 ? "day captured" : "days captured"} this year</span>
       </div>
+
+      {emotionShares.length > 0 && (
+        <div className={cx(tw.today.savedEmotionList, "mb-[17px]")} aria-label="Emotion breakdown for the year">
+          {emotionShares.map(({ emotion, percent }) => (
+            <span
+              className={tw.today.savedEmotion}
+              key={emotion.id}
+              style={{ "--emotion-color": emotion.color } as CSSProperties}
+            >
+              <i className={tw.today.savedEmotionDot} />
+              {emotion.name} <strong className="font-semibold text-[#1b1c19]">{percent}%</strong>
+            </span>
+          ))}
+        </div>
+      )}
 
       {loading && <p className={tw.calendar.status} role="status">Gathering your year…</p>}
       <div className={cx(tw.calendar.yearGrid, loading && tw.calendar.yearGridLoading)}>

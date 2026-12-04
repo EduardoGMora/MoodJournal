@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const { dateKey, getMonthCalendarDays, getYearRange } = require("/tmp/mood-journal-test/lib/dates.js");
-const { mergeYearEntries } = require("/tmp/mood-journal-test/lib/entries.js");
+const { mergeYearEntries, getYearEmotionPercentages } = require("/tmp/mood-journal-test/lib/entries.js");
 
 test("dateKey formats single-digit months and days with leading zeros", () => {
   assert.equal(dateKey(new Date(2026, 0, 5)), "2026-01-05");
@@ -68,4 +68,26 @@ test("mergeYearEntries preserves other years while replacing the fetched year", 
   assert.equal(merged["2026-12-04"]?.id, "e-today");
   assert.equal(merged["2025-01-01"], undefined);
   assert.deepEqual(merged["2025-06-15"]?.emotion_ids, ["em-2"]);
+});
+
+test("getYearEmotionPercentages returns percentages only for emotions used in the year", () => {
+  const emotions = [
+    { id: "e1", user_id: "u1", name: "Calm", color: "#111", sort_order: 1, is_active: true, created_at: "", updated_at: "" },
+    { id: "e2", user_id: "u1", name: "Joy", color: "#222", sort_order: 2, is_active: true, created_at: "", updated_at: "" },
+    { id: "e3", user_id: "u1", name: "Unused", color: "#333", sort_order: 3, is_active: true, created_at: "", updated_at: "" },
+  ];
+  const entries = {
+    "2026-01-01": { id: "1", user_id: "u1", entry_date: "2026-01-01", color: "#111", emotions: [], note: "", created_at: "", updated_at: "", emotion_ids: ["e1", "e2"] },
+    "2026-01-02": { id: "2", user_id: "u1", entry_date: "2026-01-02", color: "#111", emotions: [], note: "", created_at: "", updated_at: "", emotion_ids: ["e1"] },
+    "2025-12-31": { id: "3", user_id: "u1", entry_date: "2025-12-31", color: "#333", emotions: [], note: "", created_at: "", updated_at: "", emotion_ids: ["e3"] },
+  };
+
+  const shares = getYearEmotionPercentages(entries, emotions, 2026);
+  assert.deepEqual(
+    shares.map((s) => ({ name: s.emotion.name, percent: s.percent })),
+    [
+      { name: "Calm", percent: 67 },
+      { name: "Joy", percent: 33 },
+    ],
+  );
 });
