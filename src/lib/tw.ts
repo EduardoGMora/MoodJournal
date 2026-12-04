@@ -40,7 +40,8 @@ export const tw = {
     topbar:
       "relative flex min-h-[82px] items-center justify-between gap-5 border-b border-[#c2c8c1]/35 max-[1100px]:min-h-[70px] max-[520px]:min-h-[65px]",
     brand:
-      "inline-flex shrink-0 items-center font-serif text-[28px] tracking-[-0.045em] text-ink no-underline max-[520px]:text-[22px]",
+      "inline-flex shrink-0 items-center gap-2.5 font-serif text-[28px] tracking-[-0.045em] text-ink no-underline max-[520px]:gap-2 max-[520px]:text-[22px]",
+    brandLogo: "size-8 shrink-0 max-[520px]:size-6",
     accountArea:
       "flex min-w-0 flex-[0_1_auto] items-center gap-[15px] max-[520px]:gap-[9px]",
     accountProfileButtonGlass:

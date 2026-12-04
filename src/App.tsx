@@ -121,6 +121,7 @@ function JournalScreen({ session }: { session: Session }) {
             setTab("today");
           }}
         >
+          <img className={tw.app.brandLogo} src="/logo.svg" alt="" />
           <span>day by day</span>
         </a>
         <FloatingTabs activeTab={tab} onSelect={setTab} />
